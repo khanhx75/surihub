@@ -20,7 +20,7 @@ task.spawn(function()
 			pcall(function()
 				for _, d in ipairs(r:GetDescendants()) do
 					if d:IsA("TextLabel") and (d.Text:find("starts hidden") or d.Text:find("tap the logo")) then
-						d.Text = "Cảm ơn bạn đã sử dụng script"
+						d.Text = "Khánh dz chào các bạn"
 					end
 				end
 			end)
@@ -38,7 +38,7 @@ task.spawn(function()
 					if g:IsA("ScreenGui") and not old[g] then
 						for _, d in ipairs(g:GetDescendants()) do
 							if (d:IsA("TextLabel") or d:IsA("TextButton")) and d.Text:lower():find("teddy") then
-								d.Text = d.Text:gsub("Teddy ?Hub", "KhanhX"):gsub("TEDDY ?HUB", "KHANHX"):gsub("Teddy", "KhanhX"):gsub("teddy", "khanhx")
+								d.Text = d.Text:gsub("Teddy ?Hub", "khanhX"):gsub("TEDDY ?HUB", "KHANHX"):gsub("Teddy", "khanhX"):gsub("teddy", "khanhx")
 							end
 						end
 					end
@@ -126,7 +126,7 @@ task.spawn(function()
 		for _, r in ipairs(roots) do
 			pcall(function()
 				for _, d in ipairs(r:GetDescendants()) do
-					if d:IsA("TextLabel") and d.Text:find("Cảm ơn bạn đã sử dụng script", 1, true) then
+					if d:IsA("TextLabel") and d.Text:find("Khánh dz chào các bạn", 1, true) then
 						paintNotice(d)
 					end
 				end
