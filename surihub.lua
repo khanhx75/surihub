@@ -29,7 +29,7 @@ task.spawn(function()
 	end
 end)
 
--- Đổi tên Teddy Hub thành Suri Hub
+-- Đổi tên Teddy Hub thành KhanhX
 task.spawn(function()
 	while true do
 		for _, r in ipairs(roots) do
@@ -38,7 +38,7 @@ task.spawn(function()
 					if g:IsA("ScreenGui") and not old[g] then
 						for _, d in ipairs(g:GetDescendants()) do
 							if (d:IsA("TextLabel") or d:IsA("TextButton")) and d.Text:lower():find("teddy") then
-								d.Text = d.Text:gsub("Teddy", "Suri"):gsub("TEDDY", "SURI"):gsub("teddy", "suri")
+								d.Text = d.Text:gsub("Teddy ?Hub", "KhanhX"):gsub("TEDDY ?HUB", "KHANHX"):gsub("Teddy", "KhanhX"):gsub("teddy", "khanhx")
 							end
 						end
 					end
@@ -169,7 +169,34 @@ local function makeK(btn)
 	local cover = Instance.new("Frame")
 	cover.Name = "KCover"
 	cover.Size = UDim2.fromScale(1, 1)
-	cover.BackgroundColor3 = Color3.fromRGB(255, 105, 180) -- hồng
+	cover.BackgroundColor3 = Color3.fromRGB(210, 235, 255) -- kính trong
+	cover.BackgroundTransparency = 0.6
+
+	local stroke = Instance.new("UIStroke", cover)
+	stroke.Color = Color3.new(1, 1, 1)
+	stroke.Thickness = 1.5
+	stroke.Transparency = 0.2
+
+	local shine = Instance.new("UIGradient", cover)
+	shine.Rotation = 60
+	shine.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.new(1, 1, 1)),
+		ColorSequenceKeypoint.new(0.5, Color3.fromRGB(160, 200, 240)),
+		ColorSequenceKeypoint.new(1, Color3.new(1, 1, 1)),
+	})
+
+	-- Ẩn hình logo cũ để nhìn xuyên qua được
+	btn.BackgroundTransparency = 1
+	if btn:IsA("ImageButton") then
+		btn.ImageTransparency = 1
+	else
+		btn.TextTransparency = 1
+		btn.TextStrokeTransparency = 1
+	end
+	for _, d in ipairs(btn:GetDescendants()) do
+		if d:IsA("GuiObject") then d.Visible = false
+		elseif d:IsA("UIStroke") then d.Enabled = false end
+	end
 	cover.BorderSizePixel = 0
 	cover.ZIndex = btn.ZIndex + 10
 	Instance.new("UICorner", cover).CornerRadius = UDim.new(1, 0)
@@ -178,7 +205,7 @@ local function makeK(btn)
 	label.Name = "KText"
 	label.Size = UDim2.fromScale(1, 1)
 	label.BackgroundTransparency = 1
-	label.Text = "S"
+	label.Text = "K"
 	label.TextColor3 = Color3.new(1, 1, 1)
 	label.TextStrokeTransparency = 0
 	label.TextScaled = true
