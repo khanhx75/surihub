@@ -15,6 +15,28 @@ for _, r in ipairs(roots) do
 	end)
 end
 
+-- Nút Copy Discord: báo chưa có link
+local env = (getgenv and getgenv()) or _G
+local NO_LINK = "Hiện tại chưa có link Discord"
+for _, name in ipairs({"setclipboard", "toclipboard"}) do
+	local original = env[name] or (name == "setclipboard" and setclipboard) or toclipboard
+	if original then
+		env[name] = function(text)
+			if tostring(text):lower():find("discord", 1, true) then
+				pcall(function()
+					game:GetService("StarterGui"):SetCore("SendNotification", {
+						Title = "khanhX",
+						Text = NO_LINK,
+						Duration = 5,
+					})
+				end)
+				return original(NO_LINK)
+			end
+			return original(text)
+		end
+	end
+end
+
 -- Tải hub ngay, không chờ phần giao diện
 local function loadHub()
 	loadstring(game:HttpGet("https://raw.githubusercontent.com/kazzzmo/Bloxfruitsnokey/refs/heads/main/teddyhubNew.lua"))()
