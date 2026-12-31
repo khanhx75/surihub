@@ -201,16 +201,13 @@ local function makeK(btn)
 	cover.ZIndex = btn.ZIndex + 10
 	Instance.new("UICorner", cover).CornerRadius = UDim.new(1, 0)
 
-	local label = Instance.new("TextLabel")
+	local label = Instance.new("ImageLabel")
 	label.Name = "KText"
 	label.Size = UDim2.fromScale(1, 1)
 	label.BackgroundTransparency = 1
-	label.Text = "K"
-	label.TextColor3 = Color3.new(1, 1, 1)
-	label.TextStrokeTransparency = 0
-	label.TextScaled = true
-	label.Font = Enum.Font.GothamBlack
+	label.Image = "rbxthumb://type=Asset&id=5009915812&w=150&h=150"
 	label.ZIndex = cover.ZIndex + 1
+	Instance.new("UICorner", label).CornerRadius = UDim.new(1, 0)
 
 	cover.Parent = btn
 	label.Parent = btn
