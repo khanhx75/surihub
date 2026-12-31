@@ -1,3 +1,5 @@
+if not game:IsLoaded() then game.Loaded:Wait() end
+
 local CoreGui = game:GetService("CoreGui")
 local UIS = game:GetService("UserInputService")
 local playerGui = game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
@@ -13,90 +15,10 @@ for _, r in ipairs(roots) do
 	end)
 end
 
--- Đổi nội dung thông báo
-task.spawn(function()
-	for _ = 1, 600 do
-		for _, r in ipairs(roots) do
-			pcall(function()
-				for _, d in ipairs(r:GetDescendants()) do
-					if d:IsA("TextLabel") and (d.Text:find("starts hidden") or d.Text:find("tap the logo")) then
-						d.Text = "Khánh dz chào các bạn"
-					end
-				end
-			end)
-		end
-		task.wait(0.1)
-	end
-end)
-
--- Đổi tên Teddy Hub thành KhanhX
-task.spawn(function()
-	while true do
-		for _, r in ipairs(roots) do
-			pcall(function()
-				for _, g in ipairs(r:GetChildren()) do
-					if g:IsA("ScreenGui") and not old[g] then
-						for _, d in ipairs(g:GetDescendants()) do
-							if (d:IsA("TextLabel") or d:IsA("TextButton")) and d.Text:lower():find("teddy") then
-								d.Text = d.Text:gsub("Teddy ?Hub", "khanhX"):gsub("TEDDY ?HUB", "KHANHX"):gsub("Teddy", "khanhX"):gsub("teddy", "khanhx")
-							end
-						end
-					end
-				end
-			end)
-		end
-		task.wait(0.5)
-	end
-end)
-
--- Hiệu ứng kính kiểu iPhone cho menu chính
-local function glass(d)
-	if not d:IsA("GuiObject") or d.Name == "KCover" or d.Name == "KText" then return end
-	local a = d
-	while a and a:IsA("GuiObject") do
-		if a:GetAttribute("Notice") then return end
-		a = a.Parent
-	end
-	if not (d:IsA("Frame") or d:IsA("ScrollingFrame") or d:IsA("CanvasGroup") or d:IsA("ImageLabel")) then return end
-	local size = d.AbsoluteSize
-	if size.X < 100 or size.Y < 30 or d.BackgroundTransparency >= 0.98 then return end
-
-	local main = size.X > 300 and size.Y > 180
-	d.BackgroundColor3 = Color3.fromRGB(170, 220, 255)
-	d.BackgroundTransparency = main and 0.6 or 0.82
-
-	if not d:FindFirstChildOfClass("UICorner") then
-		Instance.new("UICorner", d).CornerRadius = UDim.new(0, main and 22 or 14)
-	end
-
-	local stroke = d:FindFirstChildOfClass("UIStroke") or Instance.new("UIStroke", d)
-	stroke.Color = Color3.new(1, 1, 1)
-	stroke.Thickness = main and 1.5 or 1
-	stroke.Transparency = 0.35
-
-	local g = d:FindFirstChildOfClass("UIGradient") or Instance.new("UIGradient", d)
-	g.Rotation = 60
-	g.Color = ColorSequence.new({
-		ColorSequenceKeypoint.new(0, Color3.new(1, 1, 1)),
-		ColorSequenceKeypoint.new(0.5, Color3.fromRGB(150, 205, 255)),
-		ColorSequenceKeypoint.new(1, Color3.fromRGB(215, 240, 255)),
-	})
+-- Tải hub ngay, không chờ phần giao diện
+local function loadHub()
+	loadstring(game:HttpGet("https://raw.githubusercontent.com/kazzzmo/Bloxfruitsnokey/refs/heads/main/teddyhubNew.lua"))()
 end
-
-task.spawn(function()
-	while true do
-		for _, r in ipairs(roots) do
-			pcall(function()
-				for _, gui in ipairs(r:GetChildren()) do
-					if gui:IsA("ScreenGui") and not old[gui] and gui.Name ~= "TouchGui" then
-						for _, d in ipairs(gui:GetDescendants()) do glass(d) end
-					end
-				end
-			end)
-		end
-		task.wait(1)
-	end
-end)
 
 -- Thông báo màu xanh
 local BLUE = Color3.fromRGB(0, 122, 255)
@@ -121,48 +43,29 @@ local function paintNotice(label)
 	end
 end
 
-task.spawn(function()
-	while true do
-		for _, r in ipairs(roots) do
-			pcall(function()
-				for _, d in ipairs(r:GetDescendants()) do
-					if d:IsA("TextLabel") and d.Text:find("Khánh dz chào các bạn", 1, true) then
-						paintNotice(d)
-					end
-				end
-			end)
-		end
-		task.wait(0.5)
+local function glass(d)
+	if not d:IsA("GuiObject") or d.Name == "KCover" or d.Name == "KText" then return end
+	local a = d
+	while a and a:IsA("GuiObject") do
+		if a:GetAttribute("Notice") then return end
+		a = a.Parent
 	end
-end)
+	if not (d:IsA("Frame") or d:IsA("ScrollingFrame") or d:IsA("CanvasGroup") or d:IsA("ImageLabel")) then return end
+	local size = d.AbsoluteSize
+	if size.X < 100 or size.Y < 30 or d.BackgroundTransparency >= 0.98 then return end
 
-task.spawn(function()
-	loadstring(game:HttpGet("https://raw.githubusercontent.com/kazzzmo/Bloxfruitsnokey/refs/heads/main/teddyhubNew.lua"))()
-end)
+	local main = size.X > 300 and size.Y > 180
+	d.BackgroundColor3 = main and Color3.fromRGB(18, 18, 24) or Color3.fromRGB(34, 34, 44)
+	d.BackgroundTransparency = main and 0.08 or 0.15
 
--- Tìm logo vuông/tròn ở góc dưới bên trái
-local function findLogo()
-	local screen = workspace.CurrentCamera.ViewportSize
-	for _, r in ipairs(roots) do
-		local found
-		pcall(function()
-			for _, g in ipairs(r:GetChildren()) do
-				if g:IsA("ScreenGui") and not old[g] and g.Name ~= "TouchGui" then
-					for _, d in ipairs(g:GetDescendants()) do
-						if (d:IsA("ImageButton") or d:IsA("TextButton")) and d.Visible then
-							local p, s = d.AbsolutePosition, d.AbsoluteSize
-							if s.X >= 25 and s.X <= 90 and math.abs(s.X - s.Y) <= 8
-								and p.X < screen.X * 0.25 and p.Y > screen.Y * 0.5 then
-								found = d
-								return
-							end
-						end
-					end
-				end
-			end
-		end)
-		if found then return found end
+	if not d:FindFirstChildOfClass("UICorner") then
+		Instance.new("UICorner", d).CornerRadius = UDim.new(0, main and 12 or 8)
 	end
+
+	local stroke = d:FindFirstChildOfClass("UIStroke") or Instance.new("UIStroke", d)
+	stroke.Color = main and Color3.fromRGB(0, 200, 170) or Color3.fromRGB(70, 70, 85)
+	stroke.Thickness = main and 1.5 or 1
+	stroke.Transparency = 0.2
 end
 
 local function makeK(btn)
@@ -232,11 +135,66 @@ local function makeK(btn)
 	end)
 end
 
+local NOTICE = "Khánh dz chào các bạn"
 local current
-while true do
-	if not current or not current:FindFirstChild("KCover") then
-		current = findLogo()
-		if current then makeK(current) end
+
+local function fixText(d)
+	local t = d.Text
+	if t:find("starts hidden", 1, true) or t:find("tap the logo", 1, true) then
+		d.Text = NOTICE
+	elseif t:lower():find("teddy", 1, true) then
+		d.Text = t:gsub("Teddy ?Hub", "khanhX"):gsub("TEDDY ?HUB", "KHANHX"):gsub("Teddy", "khanhX"):gsub("teddy", "khanhx")
 	end
-	task.wait(1)
+	if d.Text == NOTICE and d:IsA("TextLabel") then
+		task.delay(0.1, paintNotice, d)
+	end
 end
+
+local function tryLogo(d)
+	if current and current:FindFirstChild("KCover") then return end
+	if not (d:IsA("ImageButton") or d:IsA("TextButton")) or not d.Visible then return end
+	local screen = workspace.CurrentCamera.ViewportSize
+	local p, s = d.AbsolutePosition, d.AbsoluteSize
+	if s.X >= 25 and s.X <= 90 and math.abs(s.X - s.Y) <= 8
+		and p.X < screen.X * 0.25 and p.Y > screen.Y * 0.5 then
+		current = d
+		makeK(d)
+	end
+end
+
+local function style(d)
+	pcall(glass, d)
+	pcall(tryLogo, d)
+end
+
+local function handle(d)
+	if not d:IsA("GuiObject") then return end
+	if d:IsA("TextLabel") or d:IsA("TextButton") then
+		fixText(d)
+		d:GetPropertyChangedSignal("Text"):Connect(function() fixText(d) end)
+	end
+	task.delay(0.1, style, d)
+	if d:IsA("ImageButton") or d:IsA("TextButton") then
+		task.delay(2, style, d) -- thử lại khi logo đã vào đúng vị trí
+	end
+	-- Chỉ chỉnh lại khi khung đổi kích thước
+	if d:IsA("Frame") or d:IsA("ScrollingFrame") or d:IsA("CanvasGroup") or d:IsA("ImageButton") or d:IsA("TextButton") then
+		d:GetPropertyChangedSignal("AbsoluteSize"):Connect(function() style(d) end)
+	end
+end
+
+-- Chỉ xử lý giao diện mới của hub, ngay khi nó xuất hiện
+local hooked = {}
+local function hook(g)
+	if hooked[g] or old[g] or not g:IsA("ScreenGui") or g.Name == "TouchGui" then return end
+	hooked[g] = true
+	g.DescendantAdded:Connect(handle)
+	for _, d in ipairs(g:GetDescendants()) do handle(d) end
+end
+
+for _, r in ipairs(roots) do
+	pcall(function() r.DescendantAdded:Connect(hook) end)
+end
+
+task.spawn(loadHub)
+
